@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Power Party</title>
+  <link rel="stylesheet" href="./styles/index.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="modal-regras" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" id="close-btn">&times;</span> <!-- Botão de Fechar -->
+    <h2>REGRAS</h2> <!-- Título das regras -->
+    <div class="divider"></div> <!-- Divisória -->
+    <p>Vence quem chegar primeiro, exceto se outra pessoa tiver mais pontos; nesse caso, quem tiver mais pontos é o vencedor.</p>
+  </div>
+</div>
+
+
+  <div class="container">
+    <!-- Logo -->
+    <img src="./assets/logo.png" alt="Power Party" class="logo">
+
+    <!-- Botões + Gif -->
+    <div class="menu">
+      <!-- Botão Jogar com link para a home -->
+      <a href="home.html">
+        <button class="btn jogar">JOGAR</button>
+      </a>
+      
+      <img src="./assets/star gif.gif" alt="Moeda animada" class="coin">
+      
+      <button class="btn regras" id="open-modal-btn">REGRAS</button>
+    </div>
+  </div>
+
+  <script src="./js/script.js"></script>
+</body>
+</html>

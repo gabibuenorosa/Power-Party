@@ -1,0 +1,196 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Fundo ocupando toda a tela */
+body {
+  height: 100vh;
+  width: 100vw;
+  background: url('../assets/fundo.png') no-repeat center center;
+  background-size: cover;
+  font-family: 'Press Start 2P', sans-serif;
+  cursor: url('cursor-pixel.png') 0 0, auto; /* cursor pixel art */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Container centralizado */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Logo */
+.logo {
+  width: 500px;
+  max-width: 90%;
+  margin-bottom: 20px;
+  animation: pulseLogo 1s infinite alternate;
+}
+
+/* Animação de pulsação da logo */
+@keyframes pulseLogo {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+/* Menu centralizado (botões) */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+/* Botões */
+.btn {
+  font-size: 22px;
+  font-weight: bold;
+  padding: 20px 50px;
+  border: 4px solid #000;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #000;
+  transition: transform 0.2s ease-in-out, background-color 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+  background-color: #ffcc00;
+}
+
+/* Botão jogar */
+.jogar {
+  background: red;
+  color: black;
+}
+
+/* Botão regras */
+.regras {
+  background: green;
+  color: black;
+}
+
+/* Modal */
+.modal {
+  display: none; /* Ocultar inicialmente */
+  position: fixed;
+  z-index: 1; /* Fica na frente de tudo */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Fundo semitransparente */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.5s ease-out; /* Animação de fade-in */
+}
+
+/* Efeito de fade-in para a modal */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Conteúdo da Modal */
+.modal-content {
+  background-color: #229ad3; /* Fundo amarelo */
+  color: black; /* Texto preto */
+  margin: 15% auto;
+  padding: 30px;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 600px;
+  text-align: center;
+  box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.5);
+  border: 4px solid #000; /* Borda preta */
+  position: relative; /* Para o "X" ser posicionado dentro deste container */
+  animation: scaleUp 0.3s ease-out; /* Animação de escala para dar destaque */
+}
+
+/* Animação de escala da modal */
+@keyframes scaleUp {
+  0% {
+    transform: scale(0.8);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Título da Modal com fonte Bungee */
+.modal-content h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  font-family: 'Bungee', sans-serif; /* Fonte Bungee */
+}
+
+/* Divisória (linha) */
+.modal-content .divider {
+  height: 2px;
+  background-color: black;
+  margin: 20px 0;
+  width: 50%; /* Tamanho da divisória */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Texto das Regras - Justificado */
+.modal-content p {
+  text-align: justify; /* Justifica o texto */
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* Botão para fechar (X dentro da modal) */
+.close-btn {
+  font-size: 40px;
+  color: black;
+  cursor: pointer;
+  position: absolute;
+  top: 15px; /* Distância maior da borda */
+  right: 15px; /* Distância maior da borda */
+  transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+  animation: colorChange 1.5s infinite alternate; /* Animação de troca de cor */
+}
+
+/* Efeito de troca de cor no "X" */
+@keyframes colorChange {
+  0% {
+    transform: scale(1);
+    color: black;
+  }
+  50% {
+    transform: scale(1.3);
+    color: black; /* Cor amarela no meio da animação */
+  }
+  100% {
+    transform: scale(1);
+    color: black;
+  }
+}
+
+/* Gif moeda */
+.coin {
+  width: 70px;
+  height: auto;
+}

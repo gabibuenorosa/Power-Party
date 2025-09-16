@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartas Coloridas</title>
+  <link rel="stylesheet" href="styles/cartas.css">
+</head>
+<body>
+  <h1>CARTAS</h1>
+
+  <div class="grid-cartas" id="grid-cartas">
+    <!-- Cartas serão geradas via JS -->
+  </div>
+
+<script>
+const cores = [
+  {nome: 'Azul', cor: '#3498db'},
+  {nome: 'Verde', cor: '#2ecc71'},
+  {nome: 'Amarelo', cor: '#f1c40f'},
+  {nome: 'Vermelho', cor: '#e74c3c'},
+  {nome: 'Laranja', cor: '#e67e22'},
+  {nome: 'Roxo', cor: '#9b59b6'},
+  {nome: 'Rosa', cor: '#ff69b4'}
+];
+
+// Perguntas e respostas
+const perguntasAzuis = [
+  {pergunta: "O que é uma matriz energética?", resposta: "É a forma como a energia é produzida e consumida em um país ou região, incluindo todas as fontes de energia usadas, como petróleo, gás, hidrelétricas, solar e eólica."},
+  {pergunta: "Qual é a fonte de energia mais usada no mundo atualmente?", resposta: "O petróleo. Ele ainda é a principal fonte de energia no mundo, principalmente para transporte."},
+  {pergunta: "O que significa energia renovável?", resposta: "São fontes de energia que se renovam naturalmente e não se esgotam, como solar, eólica, hidroelétrica e biomassa."},
+  {pergunta: "Qual é a principal fonte de energia renovável no Brasil?", resposta: "A energia hidráulica, proveniente das hidrelétricas."},
+  {pergunta: "O que é energia não renovável?", resposta: "São fontes de energia que podem se esgotar com o tempo, como petróleo, carvão mineral e gás natural."},
+  {pergunta: "Cite uma vantagem da energia solar.", resposta: "É limpa, não polui e é inesgotável enquanto houver sol."},
+  {pergunta: "Cite uma desvantagem da energia eólica.", resposta: "Depende do vento; se não houver vento suficiente, a produção de energia diminui."},
+  {pergunta: "O que é biomassa?", resposta: "É energia obtida de matéria orgânica, como restos de madeira, cana-de-açúcar e lixo orgânico."},
+  {pergunta: "Por que é importante diversificar a matriz energética?", resposta: "Para garantir segurança energética, reduzir impactos ambientais e evitar depender de uma única fonte de energia."},
+  {pergunta: "O que é matriz energética limpa?", resposta: "É aquela formada por fontes de energia que causam pouco ou nenhum impacto ambiental, como solar, eólica e hidrelétrica."}
+];
+
+const perguntasVerdes = [
+  {pergunta: "O que é transformação de energia?", resposta: "É quando a energia muda de um tipo para outro, como energia elétrica virando energia luminosa ou calor."},
+  {pergunta: "Qual tipo de energia o corpo humano usa para se mover?", resposta: "Energia química, que vem dos alimentos."},
+  {pergunta: "Quando acendemos uma lâmpada, que tipo de energia é transformada?", resposta: "Energia elétrica é transformada em energia luminosa e um pouco em energia térmica."},
+  {pergunta: "O que acontece com a energia de um carro em movimento?", resposta: "A energia química da gasolina é transformada em energia mecânica (movimento) e calor."},
+  {pergunta: "Qual energia é usada quando ouvimos música em um rádio?", resposta: "Energia elétrica se transforma em energia sonora."},
+  {pergunta: "Quando cozinhamos no fogão elétrico, que tipo de energia é gerada?", resposta: "Energia elétrica se transforma em energia térmica (calor)."},
+  {pergunta: "O que acontece na energia de uma pilha?", resposta: "A energia química da pilha se transforma em energia elétrica."},
+  {pergunta: "Um moinho de vento gera que tipo de energia?", resposta: "Energia cinética do vento se transforma em energia mecânica, que pode virar energia elétrica."},
+  {pergunta: "O que é energia térmica?", resposta: "É a energia relacionada ao calor, que aquece objetos ou ambientes."},
+  {pergunta: "Por que a energia nunca se perde totalmente?", resposta: "Porque ela apenas se transforma de um tipo para outro, seguindo a Lei da Conservação de Energia."}
+];
+
+const perguntasAmarelas = [
+  {pergunta: "Cite um ponto positivo e negativo da energia solar.", resposta: "Positivo: É limpa e inesgotável. Negativo: Depende da luz do sol, não funciona à noite ou dias nublados."},
+  {pergunta: "Cite um ponto positivo e negativo da energia eólica.", resposta: "Positivo: Não polui e é renovável. Negativo: Depende da velocidade do vento, nem sempre constante."},
+  {pergunta: "Cite um ponto positivo e negativo da energia hidrelétrica.", resposta: "Positivo: Produz muita energia limpa e confiável. Negativo: Pode causar alagamentos e impacto ambiental."},
+  {pergunta: "Cite um ponto positivo e negativo da energia nuclear.", resposta: "Positivo: Produz grande quantidade de energia sem gases de efeito estufa. Negativo: Resíduos radioativos perigosos."},
+  {pergunta: "Cite um ponto positivo e negativo da biomassa.", resposta: "Positivo: Aproveita resíduos orgânicos e reduz lixo. Negativo: Pode gerar poluição se queimada inadequadamente."},
+  {pergunta: "Cite um ponto positivo e negativo do carvão.", resposta: "Positivo: Barato e gera muita energia. Negativo: Polui muito e emite gases de efeito estufa."},
+  {pergunta: "Cite um ponto positivo e negativo do petróleo.", resposta: "Positivo: Fonte eficiente e fácil de transportar. Negativo: Polui o ar e causa impactos ambientais."},
+  {pergunta: "Cite um ponto positivo e negativo do gás natural.", resposta: "Positivo: Emite menos poluentes que carvão e petróleo. Negativo: Ainda é fóssil e contribui para efeito estufa."},
+  {pergunta: "Cite um ponto positivo e negativo da energia oceânica.", resposta: "Positivo: Renovável e previsível. Negativo: Custos altos e impacto ambiental."},
+  {pergunta: "Cite um ponto positivo e negativo de ter matriz energética diversificada.", resposta: "Positivo: Reduz risco de apagões. Negativo: Exige investimento grande e planejamento complexo."}
+];
+
+const perguntasVermelhas = [
+  {pergunta: "Não sou sólida nem líquida, mas aqueço e cozinho. Quem sou?", resposta: "Gás natural"},
+  {pergunta: "Duas lâmpadas de 50 W ligadas por 10 horas, gasto é maior, menor ou igual a uma de 100 W?", resposta: "Igual (1 kWh)"},
+  {pergunta: "Durmo milhões de anos no subsolo, quando acordo, viro luz, calor ou fumaça. Quem sou?", resposta: "Combustíveis fósseis (carvão, petróleo, gás)"},
+  {pergunta: "Se uma usina solar só funciona de dia, como fornecer energia à noite?", resposta: "Com armazenamento de energia"},
+  {pergunta: "Não sou vista nem ouvida, mas quando corro forte, derrubo até torres. Quem sou?", resposta: "Vento (energia eólica)"},
+  {pergunta: "Usina hidrelétrica transforma energia potencial da água em que tipo de energia primeiro?", resposta: "Energia cinética"},
+  {pergunta: "Não faço barulho, não solto fumaça, mas meu lixo assusta. Quem sou?", resposta: "Energia nuclear"},
+  {pergunta: "Se uma usina nuclear não emite gás carbônico, por que é perigosa?", resposta: "Risco de acidentes e lixo radioativo"},
+  {pergunta: "Sou velho, escura e venho do fundo da terra, alimento usinas, mas solto fumaça.", resposta: "Carvão mineral"},
+  {pergunta: "Sou brilhante e essencial para a vida, mas só viro energia se alguém me capturar.", resposta: "Sol (energia solar)"}
+];
+
+const perguntasLaranjas = [
+  {pergunta: "O que diz a Lei da Conservação da Energia?", resposta: "A energia não pode ser criada nem destruída; apenas se transforma de um tipo para outro."},
+  {pergunta: "Quando acende lâmpada, como a energia é conservada?", resposta: "A energia elétrica se transforma em luminosa e calor; total permanece a mesma."},
+  {pergunta: "O que é energia cinética?", resposta: "Energia de um corpo devido ao seu movimento."},
+  {pergunta: "O que é energia potencial?", resposta: "Energia armazenada em um corpo devido à posição ou configuração."},
+  {pergunta: "Como a energia é conservada em um pêndulo?", resposta: "Entre cinética e potencial; total constante."},
+  {pergunta: "O que diz a Lei da Conservação da Massa?", resposta: "A massa não é criada nem destruída; reagentes = produtos."},
+  {pergunta: "Se queimar papel, a massa desaparece?", resposta: "Não, transforma-se em gases, cinzas e energia; total continua a mesma."},
+  {pergunta: "O que é a Lei da Conservação da Quantidade de Movimento?", resposta: "Em sistema isolado, quantidade de movimento total antes = depois."},
+  {pergunta: "Quando dois patinadores se empurram, a quantidade de movimento se conserva?", resposta: "Sim, o movimento de um compensa o outro."},
+  {pergunta: "Por que a conservação de energia é importante no dia a dia?", resposta: "Evita desperdício e permite criar máquinas eficientes."}
+];
+
+const perguntasRoxas = [
+  {pergunta: "Energia Solar", resposta: "Renovável"},
+  {pergunta: "Energia Eólica (vento)", resposta: "Renovável"},
+  {pergunta: "Energia Hidrelétrica", resposta: "Renovável"},
+  {pergunta: "Energia Nuclear", resposta: "Não renovável"},
+  {pergunta: "Carvão mineral", resposta: "Não renovável"},
+  {pergunta: "Petróleo", resposta: "Não renovável"},
+  {pergunta: "Gás natural", resposta: "Não renovável"},
+  {pergunta: "Lixo orgânico (biogás)", resposta: "Renovável"},
+  {pergunta: "Energia Geotérmica", resposta: "Renovável"},
+  {pergunta: "Urânio (usinas nucleares)", resposta: "Não renovável"}
+];
+
+const perguntasRosas = [
+  {pergunta: "Energia que um corpo possui devido ao seu movimento.", resposta: "Energia cinética"},
+  {pergunta: "Energia armazenada em um corpo devido à sua posição ou altura.", resposta: "Energia potencial"},
+  {pergunta: "Energia obtida a partir da luz do sol.", resposta: "Energia solar"},
+  {pergunta: "Energia produzida a partir do vento.", resposta: "Energia eólica"},
+  {pergunta: "Energia que vem da queima de combustíveis fósseis como carvão, petróleo ou gás natural.", resposta: "Energia química"},
+  {pergunta: "Energia obtida do movimento da água em rios e represas.", resposta: "Energia hidráulica ou hídrica"},
+  {pergunta: "Energia liberada em reações nucleares, como a fissão do urânio.", resposta: "Energia nuclear"},
+  {pergunta: "Energia que se manifesta como calor, podendo aquecer objetos e ambientes.", resposta: "Energia térmica"},
+  {pergunta: "Energia que produz som, como em alto-falantes ou instrumentos musicais.", resposta: "Energia sonora"},
+  {pergunta: "Energia proveniente de restos orgânicos, como madeira, bagaço de cana ou lixo.", resposta: "Energia da biomassa"}
+];
+
+// Monta as cartas
+const grid = document.getElementById('grid-cartas');
+
+cores.forEach(grupo => {
+  // Título do grupo
+  const titulo = document.createElement('h2');
+  titulo.textContent = grupo.nome;
+  titulo.style.margin = '30px 0 10px 0';
+  titulo.style.color = '#000';
+  grid.appendChild(titulo);
+
+  // 10 cartas
+  for(let i = 1; i <= 10; i++){
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    let frente = `Carta ${i} - ${grupo.nome}`;
+    let verso = `Surpresa ${i} - ${grupo.nome}`;
+
+    if(grupo.nome === 'Azul') { frente = perguntasAzuis[i-1].pergunta; verso = perguntasAzuis[i-1].resposta; }
+    else if(grupo.nome === 'Verde') { frente = perguntasVerdes[i-1].pergunta; verso = perguntasVerdes[i-1].resposta; }
+    else if(grupo.nome === 'Amarelo') { frente = perguntasAmarelas[i-1].pergunta; verso = perguntasAmarelas[i-1].resposta; }
+    else if(grupo.nome === 'Vermelho') { frente = perguntasVermelhas[i-1].pergunta; verso = perguntasVermelhas[i-1].resposta; }
+    else if(grupo.nome === 'Laranja') { frente = perguntasLaranjas[i-1].pergunta; verso = perguntasLaranjas[i-1].resposta; }
+    else if(grupo.nome === 'Roxo') { frente = perguntasRoxas[i-1].pergunta; verso = perguntasRoxas[i-1].resposta; }
+    else if(grupo.nome === 'Rosa') { frente = perguntasRosas[i-1].pergunta; verso = perguntasRosas[i-1].resposta; }
+
+    card.innerHTML = `
+      <div class="card-inner">
+        <div class="card-front">${frente}</div>
+        <div class="card-back">${verso}</div>
+      </div>
+    `;
+
+    card.querySelector('.card-front').style.backgroundColor = grupo.cor;
+
+    // Verso da carta neutro
+    card.querySelector('.card-back').style.backgroundColor = '#ffffff'; // branco
+    card.querySelector('.card-back').style.color = '#000'; // texto preto
+
+    grid.appendChild(card);
+  }
+});
+</script>
+
+
+
+</body>
+</html>
